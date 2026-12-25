@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyam Santa - Merry Christmas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #071d19, #104b35, #071d19);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Snow animation */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+header {
+    padding: 30px 10px;
+}
+
+.brand {
+    font-size: clamp(25px, 6vw, 40px);
+    color: #ffd76b;
+    font-weight: bold;
+    text-shadow: 0 0 15px gold;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #fff0c2;
+    font-size: 16px;
+}
+
+.santa {
+    font-size: clamp(45px, 10vw, 80px);
+    margin-top: 15px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 65px);
+    color: #ffdc80;
+    margin: 15px;
+    text-shadow: 0 0 20px orange;
+}
+
+.tagline {
+    color: #ffe8b1;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.tree {
+    font-size: clamp(45px, 9vw, 75px);
+    margin: 20px;
+    line-height: 1.5;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px gold); }
+    to { filter: drop-shadow(0 0 20px #ffdb64); }
+}
+
+/* Christmas card */
+.card {
+    width: min(90%, 470px);
+    margin: 25px auto 40px;
+    padding: 30px 22px;
+    background: rgba(255,255,255,0.10);
+    border: 2px solid rgba(255,215,100,0.5);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(255,200,70,0.2);
+}
+
+.card h2 {
+    color: #ffdf83;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #f5e9d0;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #e6bd64;
+    border-radius: 12px;
+    background: #fffdf5;
+    color: #173a2b;
+    font-size: 16px;
+    outline: none;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    border-color: #ffda69;
+    box-shadow: 0 0 10px #ffda69;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #c91532, #efaa24);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px gold;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid gold;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.12);
+    color: #ffe7a1;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 25px 10px;
+    color: #e9d9ad;
+    font-size: 14px;
+}
+
+.gifts {
+    font-size: 45px;
+    margin: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">🎅 SATYAM SANTA 🎅</div>
+    <div class="subtitle">
+        Satyam Santa Will Complete Ur Wish ✨
+    </div>
+</header>
+
+<div class="santa">🛷 🦌 🎅 🦌</div>
+
+<h1>Merry Christmas!</h1>
+
+<div class="tagline">
+    ✨ Believe in Christmas Magic ✨
+</div>
+
+<div class="tree">
+    ⭐<br>
+    🎄<br>
+    🎄<br>
+    🎁 🎁 🎁
+</div>
+
+<div class="gifts">🎁 🎀 🎁</div>
+
+<div class="card">
+
+    <h2>💌 Send Your Wish to Santa</h2>
+
+    <p>
+        Hello! Christmas magic is here! 🎄
+        Tell Santa your name and your biggest
+        Christmas wish. ❤️
+    </p>
+
+    <form id="wishForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="🎅 Enter Your Name"
+            maxlength="50"
+            required
+        >
+
+        <textarea
+            id="wish"
+            placeholder="🎁 Write Your Christmas Wish Here..."
+            maxlength="1000"
+            required
+        ></textarea>
+
+        <button type="submit">
+            🎅 Send My Wish ❤️
+        </button>
+
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+
+</div>
+
+<footer>
+    Made with ❤️ by Satyam
+    <br><br>
+    🎄 MERRY CHRISTMAS & HAPPY HOLIDAYS 🎄
+    <br>
+    ⭐ May all your wishes come true! ⭐
+</footer>
+
+<script>
+
+// Falling snow
+for (let i = 0; i < 60; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Christmas wish submission
+document.getElementById("wishForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const wish = document.getElementById("wish").value.trim();
+
+    if (!name || !wish) return;
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        🎉🎄 MERRY CHRISTMAS ${escapeHTML(name.toUpperCase())}! 🎄🎉
+
+        <br><br>
+
+        Your Christmas wish:
+
+        <br>
+
+        "${escapeHTML(wish)}"
+
+        <br><br>
+
+        🎅 Satyam Santa has received your wish!
+
+        <br>
+
+        ✨ May your Christmas be full of happiness,
+        love, magic and beautiful surprises! ❤️
+
+        <br><br>
+
+        🎁 HO HO HO! MERRY CHRISTMAS! 🎁
+    `;
+
+    result.scrollIntoView({behavior: "smooth"});
+});
+
+// Safely display user-entered text
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+</script>
+
+</body>
+</html>
